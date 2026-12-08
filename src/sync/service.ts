@@ -1713,7 +1713,9 @@ async function createRepo(
 
   const visibility = isPrivate ? '--private' : '--public';
   try {
-    await $`gh repo create ${owner}/${name} ${visibility} --confirm`.quiet();
+    // No --confirm: gh deprecated it (2.95) and newer gh rejects it outright;
+    // an explicit name plus a visibility flag is already non-interactive.
+    await $`gh repo create ${owner}/${name} ${visibility}`.quiet();
   } catch (error) {
     throw new SyncCommandError(`Failed to create repo: ${formatError(error)}`);
   }
